@@ -1,0 +1,231 @@
+/* ==========================================================================
+   PALETA DE COLORES OFICIAL - AVENGERS ASSEMBLE
+   ========================================================================== */
+:root {
+    /* Colores por Héroe */
+    --ironman-red: #b71c1c;
+    --ironman-gold: #fbc02d;
+    --captain-blue: #0d47a1;
+    --hulk-green: #4f2d7f; /* Base oscura */
+    --hulk-gamma: #66bb6a; /* Verde Neón */
+    --thor-purple: #7b1fa2;
+    --lightning-blue: #00e5ff;
+    
+    /* Interfaz */
+    --bg-dark: #0b0f19;
+    --panel-bg: rgba(13, 71, 161, 0.05); /* Base azul cap */
+    --border-glow: rgba(183, 28, 28, 0.3); /* Base rojo iron */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background-color: var(--bg-dark);
+    /* Retícula de batalla */
+    background-image: 
+        linear-gradient(rgba(13, 71, 161, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 71, 161, 0.03) 1px, transparent 1px);
+    background-size: 25px 25px;
+    color: #f1f5f9;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Contenedor con los colores del Escudo del Capitán América y Armadura Stark */
+.avengers-container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(11, 15, 25, 0.85);
+    border: 2px solid var(--captain-blue);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 
+        0 0 30px rgba(13, 71, 161, 0.2),
+        inset 0 0 15px rgba(183, 28, 28, 0.2);
+    position: relative;
+}
+
+/* Esquinas decorativas doradas (Iron Man) */
+.avengers-container::before {
+    content: ""; position: absolute; top: -2px; left: -2px; width: 25px; height: 25px;
+    border-top: 4px solid var(--ironman-gold); border-left: 4px solid var(--ironman-gold);
+    border-radius: 16px 0 0 0;
+}
+.avengers-container::after {
+    content: ""; position: absolute; bottom: -2px; right: -2px; width: 25px; height: 25px;
+    border-bottom: 4px solid var(--ironman-gold); border-right: 4px solid var(--ironman-gold);
+    border-radius: 0 0 16px 0;
+}
+
+/* 1. TÍTULO PRINCIPAL (H1) - Gradiente de Poder */
+h1 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 4.5rem;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 6px;
+    /* Degradado que pasa del Rojo Iron Man al Azul Capitán América */
+    background: linear-gradient(135deg, var(--ironman-red) 30%, var(--lightning-blue) 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.3));
+    transform: skewX(-10deg);
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-family: 'Impact', sans-serif;
+    text-transform: uppercase;
+    color: #ffffff;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin: 35px 0 20px 0;
+    padding-left: 15px;
+    border-left: 4px solid var(--ironman-red);
+}
+
+/* 2. IMAGEN - Enmarcada en el Azul de Industrias Stark */
+.img-box {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid var(--captain-blue);
+    box-shadow: 0 0 25px rgba(13, 71, 161, 0.4);
+    margin-bottom: 35px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.img-box:hover {
+    transform: scale(1.01);
+    border-color: var(--ironman-red);
+    box-shadow: 0 0 30px rgba(183, 28, 28, 0.5);
+}
+
+/* Paneles de Listas */
+.lists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .lists-grid { grid-template-columns: 1fr; }
+}
+
+/* 3. LISTA NO ORDENADA (UL) - Estilo HULK (Verde Gamma) */
+.hulk-panel {
+    background: rgba(102, 187, 106, 0.03);
+    border: 1px solid rgba(102, 187, 106, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.hulk-panel h2 { border-left-color: var(--hulk-gamma); }
+
+ul { list-style: none; }
+ul li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 15px;
+    color: #c8e6c9; /* Verde suavizado para texto */
+    font-size: 0.95rem;
+}
+ul li::before {
+    content: "☣"; /* Símbolo de radiación gamma */
+    position: absolute;
+    left: 0;
+    color: var(--hulk-gamma);
+    font-size: 1.1rem;
+    top: -2px;
+    text-shadow: 0 0 8px var(--hulk-gamma);
+}
+
+/* 3. LISTA ORDENADA (OL) - Estilo THOR (Púrpura y Rayos) */
+.thor-panel {
+    background: rgba(123, 31, 162, 0.05);
+    border: 1px solid rgba(123, 31, 162, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.thor-panel h2 { border-left-color: var(--lightning-blue); }
+
+ol { counter-reset: thor-counter; list-style: none; }
+ol li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 15px;
+    color: #e1bee7; /* Púrpura suavizado para texto */
+    font-size: 0.95rem;
+}
+ol li::before {
+    counter-increment: thor-counter;
+    content: "⚡ " counter(thor-counter); /* Rayo de Thor */
+    position: absolute;
+    left: 0;
+    color: var(--lightning-blue);
+    font-weight: bold;
+    font-family: monospace;
+    text-shadow: 0 0 8px var(--lightning-blue);
+}
+
+/* 4. TABLA - El archivo unificado de los Avengers */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(15, 23, 42, 0.6);
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: var(--captain-blue);
+    color: #ffffff;
+    text-transform: uppercase;
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 1px;
+    padding: 14px;
+    border-bottom: 3px solid var(--ironman-red); /* Fusión Cap e Iron Man */
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+}
+
+/* Filas personalizadas con los colores de cada héroe al pasar el mouse */
+.row-ironman:hover { background: rgba(183, 28, 28, 0.12); color: #fff; }
+.row-captain:hover { background: rgba(13, 71, 161, 0.15); color: #fff; }
+.row-hulk:hover { background: rgba(102, 187, 106, 0.1); color: #fff; }
+.row-thor:hover { background: rgba(123, 31, 162, 0.12); color: #fff; }
+
+/* Badges de Colores en la tabla */
+.badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.badge-red { background: rgba(183, 28, 28, 0.2); color: #ff8a80; border: 1px solid var(--ironman-red); }
+.badge-blue { background: rgba(13, 71, 161, 0.2); color: #90caf9; border: 1px solid var(--captain-blue); }
+.badge-green { background: rgba(102, 187, 106, 0.2); color: #a5d6a7; border: 1px solid var(--hulk-gamma); }
+.badge-purple { background: rgba(123, 31, 162, 0.2); color: #e1bee7; border: 1px solid var(--thor-purple); }
